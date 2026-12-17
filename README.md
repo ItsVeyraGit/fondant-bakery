@@ -2,6 +2,8 @@
 
 Fondant is a Persian-language bakery storefront designed around a right-to-left shopping experience.
 
+[Visit Fondant Bakery](https://fondant.ketabchischool.ir/)
+
 ![Fondant Bakery homepage in Persian](preview.png)
 
 ## Features

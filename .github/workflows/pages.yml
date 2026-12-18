@@ -1,0 +1,49 @@
+name: Publish Fondant Bakery demo
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fondant-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the demo build script
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Read the private storefront source
+        uses: actions/checkout@v6
+        with:
+          repository: ItsVeyraGit/fondant-bakery-source
+          ref: main
+          path: storefront
+          ssh-key: ${{ secrets.FONDANT_PAGES_DEPLOY_KEY }}
+          persist-credentials: false
+      - name: Build the static demo
+        run: python3 .github/scripts/build-pages-demo.py storefront site
+      - name: Upload the demo files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,14 +2,14 @@
 
 Fondant is a Persian-language bakery storefront designed around a right-to-left shopping experience.
 
-[Visit Fondant Bakery](https://fondant.ketabchischool.ir/)
+[Open the Fondant Bakery demo](https://itsveyragit.github.io/fondant-bakery/)
 
 ![Fondant Bakery homepage in Persian](preview.png)
 
-## Features
+## Demo features
 
 - Browse cakes, pastries, and seasonal collections.
-- Build a cart and go through the checkout flow.
-- Manage a profile and review orders from an account dashboard.
+- Search and filter products and preview their options.
+- Build a sample cart that stays in your browser.
 
-Built with HTML, CSS, JavaScript, and PHP.
+The full storefront uses HTML, CSS, JavaScript, and PHP. GitHub Pages hosts the interactive frontend demo.
